@@ -1,0 +1,245 @@
+
+{% extends 'base.html' %}
+
+{% block body %}
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0b0f1a;
+    color:white;
+}
+
+/* HERO SECTION */
+
+.hero{
+    height:75vh;
+    background:
+    linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.85)),
+    url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80');
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:5rem;
+    font-weight:800;
+    margin-bottom:15px;
+    letter-spacing:2px;
+}
+
+.hero-content p{
+    font-size:1.2rem;
+    color:#d1d5db;
+    margin-bottom:25px;
+}
+
+.hero-btn{
+    display:inline-block;
+    text-decoration:none;
+    background:#e50914;
+    color:white;
+    padding:14px 35px;
+    border-radius:50px;
+    font-weight:600;
+    transition:.4s;
+}
+
+.hero-btn:hover{
+    background:#ff1f2d;
+    color:white;
+    transform:translateY(-3px);
+}
+
+/* SECTION TITLE */
+
+.section-title{
+    text-align:center;
+    font-size:2.5rem;
+    font-weight:700;
+    margin:60px 0 40px;
+}
+
+/* MOVIE GRID */
+
+.movie-container{
+    width:92%;
+    max-width:1500px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+    gap:35px;
+    padding-bottom:80px;
+}
+
+/* CARD */
+
+.movie-card{
+    position:relative;
+    overflow:hidden;
+    border-radius:25px;
+    height:500px;
+    background:#111827;
+    box-shadow:0 15px 35px rgba(0,0,0,.4);
+    transition:.5s;
+}
+
+.movie-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 45px rgba(229,9,20,.25);
+}
+
+.movie-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:.7s;
+}
+
+.movie-card:hover img{
+    transform:scale(1.1);
+}
+
+/* OVERLAY */
+
+.overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        to top,
+        rgba(0,0,0,1),
+        rgba(0,0,0,.5),
+        transparent
+    );
+    display:flex;
+    align-items:flex-end;
+}
+
+/* CONTENT */
+
+.content{
+    width:100%;
+    padding:25px;
+}
+
+.content h3{
+    font-size:1.5rem;
+    margin-bottom:15px;
+    font-weight:700;
+}
+
+.details-btn{
+    display:inline-block;
+    text-decoration:none;
+    background:#e50914;
+    color:white;
+    padding:12px 25px;
+    border-radius:50px;
+    font-weight:600;
+    transition:.4s;
+}
+
+.details-btn:hover{
+    background:#ff1f2d;
+    color:white;
+    transform:scale(1.05);
+}
+
+/* FOOTER */
+
+.footer{
+    text-align:center;
+    padding:30px;
+    background:#050814;
+    color:#94a3b8;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .hero{
+        height:60vh;
+    }
+
+    .hero-content h1{
+        font-size:3rem;
+    }
+
+    .hero-content p{
+        font-size:1rem;
+    }
+
+    .movie-card{
+        height:420px;
+    }
+
+    .section-title{
+        font-size:2rem;
+    }
+}
+
+</style>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>MovieVerse</h1>
+        <p>Watch, Discover and Enjoy Unlimited Entertainment</p>
+        <a href="#movies" class="hero-btn">Explore Movies</a>
+    </div>
+</section>
+
+<!-- MOVIES -->
+
+<h2 class="section-title" id="movies">
+    Trending Movies
+</h2>
+
+<div class="movie-container">
+
+    {% for i in movie_list %}
+
+    <div class="movie-card">
+
+        <img src="{{ i.img.url }}" alt="{{ i.name }}">
+
+        <div class="overlay">
+
+            <div class="content">
+
+                <h3>{{ i.name }}</h3>
+
+                <a href="{% url 'detail' i.id %}"
+                   class="details-btn">
+                    View Details
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+{% endblock %}
+
